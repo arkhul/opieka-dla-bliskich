@@ -34,3 +34,9 @@ supabase/snippets/
 test-results/
 playwright-report/
 blob-report/
+
+# 10xDevs course materials (skills, prompts, CLI state): licensed to course participants, kept local only
+.claude/
+.agents/
+.10x-cli.json
+skills-lock.json
