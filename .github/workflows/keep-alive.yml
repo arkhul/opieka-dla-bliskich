@@ -1,0 +1,34 @@
+# Keeps the production Supabase project (free tier) from being paused after
+# about a week without activity. Both requests below query the database:
+# the caregiver list calls search_caregivers(), the gmina search reads gminas.
+# Runs twice a week so that a delayed or skipped scheduled run still leaves
+# a margin before the 7-day limit. A failed run means the database is paused
+# or the site is down: GitHub e-mails the repository owner.
+name: Keep alive
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  BASE_URL: https://opieka-dla-bliskich.szpital-swd.workers.dev
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Caregiver list loads from the database
+        run: |
+          html=$(curl -fsS --retry 3 --retry-delay 10 "$BASE_URL/opiekunowie")
+          if grep -q "Nie udało się wczytać listy opiekunów" <<<"$html"; then
+            echo "::error::The caregiver list failed to load: the Supabase project is probably paused"
+            exit 1
+          fi
+          grep -q "Wyniki:" <<<"$html" || { echo "::error::No result count on /opiekunowie"; exit 1; }
+      - name: Gmina search answers
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 "$BASE_URL/api/dictionaries/gminas?q=Krak" | grep -q '"teryt"'
