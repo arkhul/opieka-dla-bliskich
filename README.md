@@ -2,7 +2,7 @@
 
 Katalog opiekunów dla rodzinnych koordynatorów opieki, czyli osób, które organizują stałą opiekę dla bliskiego (np. córki szukającej pomocy dla matki po wylewie). Koordynator bez logowania filtruje opiekunów po gminie, rodzaju usługi i dostępności i dostaje listę uszeregowaną według dopasowania, z oznaczeniem braków. Dane kontaktowe opiekuna zobaczy dopiero po założeniu konta. Dalszy kontakt i ustalenia odbywają się poza portalem.
 
-**Wersja produkcyjna:** https://opieka-dla-bliskich.baal-perez.workers.dev
+**Wersja produkcyjna:** https://opieka-dla-bliskich.szpital-swd.workers.dev
 
 Projekt zaliczeniowy 10xDevs 4.0 (10xBuilder).
 
